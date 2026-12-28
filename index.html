@@ -19,8 +19,7 @@ small,footer{color:#6d5560;font-size:15px}footer{margin-top:48px;border-top:1px 
 <img class="logo" src="icono.png" alt="">
 <h1>Tu gráfica, sin papel ni regla</h1>
 <p>SintoChart es un diario de ciclo para Android. Anotas la temperatura basal y el moco cervical, y la gráfica se dibuja sola. Es gratis, no lleva anuncios y funciona sin Internet.</p>
-<p id="pronto"><strong>La descarga estará disponible muy pronto.</strong></p>
-<p id="descarga" hidden><a class="boton" href="SintoChart.apk" download>Descargar para Android</a><br>
+<p><a class="boton" href="SintoChart.apk" download>Descargar para Android</a><br>
 <small>Android 8 o posterior. En español.</small></p>
 
 <div class="capturas">
@@ -47,11 +46,5 @@ small,footer{color:#6d5560;font-size:15px}footer{margin-top:48px;border-top:1px 
 <p>Necesitas un termómetro de galio y saber llevar tu gráfica, mejor con una monitora. SintoChart es un diario: no es un anticonceptivo ni te dice qué días eres fértil. Para cualquier consejo médico, acude a un profesional.</p>
 
 <footer><a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="mailto:delolmo.pruebas@gmail.com">Contacto</a></footer>
-<script>
-// El botón aparece solo en cuanto se sube SintoChart.apk
-fetch('SintoChart.apk', {method: 'HEAD'}).then(r => {
-  if (r.ok) { descarga.hidden = false; pronto.hidden = true }
-}).catch(() => {})
-</script>
 </body>
 </html>
