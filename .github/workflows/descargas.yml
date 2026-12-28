@@ -1,0 +1,35 @@
+name: Descargas
+
+# Al subir SintoChart.apk crea su descarga en «Releases», donde GitHub cuenta cuántas veces se baja.
+# Cada lunes apunta el total en descargas.csv.
+on:
+  push:
+    branches: [main]
+    paths: [SintoChart.apk]
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  descargas:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publicar la versión
+        if: github.event_name != 'schedule'
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          VERSION=v$("$AAPT" dump badging SintoChart.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")
+          gh release view "$VERSION" || gh release create "$VERSION" SintoChart.apk --title "SintoChart ${VERSION#v}" --notes "Se instala desde https://innomeus.github.io/sintochart-web/"
+      - name: Apuntar el total
+        run: |
+          TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[].assets[].download_count] | add // 0')
+          [ -f descargas.csv ] || echo "fecha,total" > descargas.csv
+          echo "$(date +%F),$TOTAL" >> descargas.csv
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add descargas.csv && git commit -m "Descargas hasta hoy: $TOTAL" && git push
