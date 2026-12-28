@@ -21,11 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Publicar la versión
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push'
         run: |
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           VERSION=v$("$AAPT" dump badging SintoChart.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")
-          gh release view "$VERSION" || gh release create "$VERSION" SintoChart.apk --title "SintoChart ${VERSION#v}" --notes "Se instala desde https://innomeus.github.io/sintochart-web/"
+          gh release create "$VERSION" SintoChart.apk --title "SintoChart ${VERSION#v}" --notes "Se instala desde https://innomeus.github.io/sintochart-web/" ||
+            gh release upload "$VERSION" SintoChart.apk --clobber
       - name: Apuntar el total
         run: |
           TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[].assets[].download_count] | add // 0')
