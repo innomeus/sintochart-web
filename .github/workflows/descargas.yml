@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   descargas:
@@ -27,10 +28,13 @@ jobs:
           VERSION=v$("$AAPT" dump badging SintoChart.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")
           gh release create "$VERSION" SintoChart.apk --title "SintoChart ${VERSION#v}" --notes "Se instala desde https://innomeus.github.io/sintochart-web/" ||
             gh release upload "$VERSION" SintoChart.apk --clobber
+          # En la página, esa versión deja de estar «próximamente»
+          sed -i "s|\(Versión ${VERSION#v}\)<span class=\"pronto\">[^<]*</span>|\1|" index.html
       - name: Apuntar el total
         run: |
           TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[].assets[].download_count] | add // 0')
           [ -f descargas.csv ] || echo "fecha,total" > descargas.csv
           echo "$(date +%F),$TOTAL" >> descargas.csv
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add descargas.csv && git commit -m "Descargas hasta hoy: $TOTAL" && git push
+          git add descargas.csv index.html && git commit -m "Descargas hasta hoy: $TOTAL" && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent   # lo que sube este robot no actualiza la página por sí solo
