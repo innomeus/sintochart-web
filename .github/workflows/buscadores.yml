@@ -1,0 +1,27 @@
+name: Avisar a los buscadores
+
+# Cuando cambia una página, avisa a Bing y a los demás buscadores de IndexNow (https://www.indexnow.org).
+# La clave solo sirve para avisar de páginas de este sitio.
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', sitemap.xml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    env:
+      WEB: https://innomeus.github.io/sintochart-web/
+      CLAVE: 2913681cd029613e592797fa56651e7a
+    steps:
+      - run: |
+          sleep 120   # lo que tarda la página en actualizarse
+          curl -sf "$WEB$CLAVE.txt" | grep -q "$CLAVE"
+          curl -s "${WEB}sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' |
+            jq -R . | jq -s --arg w "$WEB" --arg k "$CLAVE" '{host: "innomeus.github.io", key: $k, keyLocation: ($w + $k + ".txt"), urlList: .}' > aviso.json
+          cat aviso.json
+          curl -sS --fail-with-body -w 'respuesta %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @aviso.json https://api.indexnow.org/indexnow

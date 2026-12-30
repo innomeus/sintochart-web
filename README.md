@@ -1,7 +1,13 @@
 # SintoChart
 
-Página de la app: https://innomeus.github.io/sintochart-web/
+Diario de ciclo gratuito para Android. Anotas la temperatura basal y el moco cervical, y la gráfica se dibuja sola: línea de base, temperaturas numeradas y día pico. Sin anuncios, sin registro y sin Internet.
 
-Para publicar una versión nueva, sube aquí el archivo con el mismo nombre: `SintoChart.apk`.
+**[Descargar SintoChart](https://innomeus.github.io/sintochart-web/)** · [Cómo se dibuja la gráfica, paso a paso](https://innomeus.github.io/sintochart-web/grafica.html) · [Privacidad](https://innomeus.github.io/sintochart-web/privacidad.html)
 
-Al subirlo se crea su descarga en «Releases», que es la que usa la página. `descargas.csv` guarda cada lunes cuántas veces se ha bajado.
+![SintoChart: diario de temperatura basal y moco cervical](portada.png)
+
+Es un diario: no es un anticonceptivo ni te dice qué días eres fértil. Aprende el método con una monitora.
+
+## Para publicar una versión nueva
+
+Sube aquí el archivo con el mismo nombre: `SintoChart.apk`. Se crea su descarga en «Releases», que es la que usa la página. `descargas.csv` guarda cada lunes cuántas veces se ha bajado.

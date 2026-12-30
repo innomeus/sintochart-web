@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se dibuja la gráfica de temperatura basal y moco, paso a paso</title>
+<meta name="description" content="La línea de base, la regla de 3 sobre 6 y el día pico, explicados con un ejemplo dibujado.">
+<link rel="icon" href="icono.png">
+<link rel="canonical" href="https://innomeus.github.io/sintochart-web/grafica.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://innomeus.github.io/sintochart-web/grafica.html">
+<meta property="og:title" content="Cómo se dibuja la gráfica de temperatura basal y moco">
+<meta property="og:description" content="La línea de base, la regla de 3 sobre 6 y el día pico, explicados con un ejemplo dibujado.">
+<meta property="og:image" content="https://innomeus.github.io/sintochart-web/portada.png">
+<style>
+body{font:18px/1.6 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:40px 20px;color:#2b1a22;background:#fff8f6}
+h1{font-size:34px;line-height:1.15;color:#5c1f42;margin:16px 0 8px}h2{font-size:21px;margin-top:40px;color:#5c1f42}h3{font-size:18px;margin:24px 0 8px}.pronto{color:#6d5560;font-weight:400}a{color:#9c4f72}
+.logo{width:72px;border-radius:16px;display:block}
+.boton{display:inline-block;background:#9c4f72;color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;margin:12px 0 4px}
+.capturas{display:flex;gap:16px;margin-top:32px}.capturas img{width:calc(50% - 8px);height:auto;border-radius:16px}
+small,footer{color:#6d5560;font-size:15px}footer{margin-top:48px;border-top:1px solid #ecd9e1;padding-top:16px}
+svg{width:100%;height:auto;background:#fff;border-radius:16px;margin:8px 0}svg text{font:13px system-ui,sans-serif;fill:#2b1a22}svg text[fill]{fill:#c62828}@media(max-width:600px){svg text{font-size:19px}}</style>
+</head>
+<body>
+<p><a href="./">← SintoChart</a></p>
+<h1>Cómo se dibuja la gráfica de temperatura y moco</h1>
+<p>La gráfica junta dos observaciones de cada día. De ellas salen dos marcas: la línea de base y el día pico. Así se ponen, con un ejemplo inventado.</p>
+
+<svg viewBox="-14 0 674 330" role="img" aria-label="Gráfica de ejemplo: seis temperaturas previas, línea de base en 36,4 y tres temperaturas altas los días 15, 16 y 17. El día pico es el 14.">
+<line x1="40" x2="636" y1="220" y2="220" stroke="#ecd9e1"/><text x="34" y="224" text-anchor="end">36,2</text>
+<line x1="40" x2="636" y1="190" y2="190" stroke="#ecd9e1"/><text x="34" y="194" text-anchor="end">36,3</text>
+<line x1="40" x2="636" y1="160" y2="160" stroke="#ecd9e1"/><text x="34" y="164" text-anchor="end">36,4</text>
+<line x1="40" x2="636" y1="130" y2="130" stroke="#ecd9e1"/><text x="34" y="134" text-anchor="end">36,5</text>
+<line x1="40" x2="636" y1="100" y2="100" stroke="#ecd9e1"/><text x="34" y="104" text-anchor="end">36,6</text>
+<line x1="40" x2="636" y1="70" y2="70" stroke="#ecd9e1"/><text x="34" y="74" text-anchor="end">36,7</text>
+<line x1="40" x2="636" y1="40" y2="40" stroke="#ecd9e1"/><text x="34" y="44" text-anchor="end">36,8</text>
+<line x1="40" x2="636" y1="160" y2="160" stroke="#c62828" stroke-width="2.5"/><text x="60" y="152" fill="#c62828" font-weight="700">Línea de base</text>
+<polyline fill="none" stroke="#9c4f72" stroke-width="2" points="52,190 90,220 128,190 166,220 204,190 242,220 280,160 318,190 356,220 394,190 432,130 470,100 508,70 546,100 584,70 622,70"/>
+<circle cx="52" cy="190" r="5" fill="#5c1f42"/><text x="52" y="262" text-anchor="middle">5</text>
+<circle cx="90" cy="220" r="5" fill="#5c1f42"/><text x="90" y="262" text-anchor="middle">6</text>
+<circle cx="128" cy="190" r="5" fill="#5c1f42"/><text x="128" y="262" text-anchor="middle">7</text>
+<circle cx="166" cy="220" r="5" fill="#5c1f42"/><text x="166" y="262" text-anchor="middle">8</text>
+<circle cx="204" cy="190" r="5" fill="#5c1f42"/><text x="204" y="262" text-anchor="middle">9</text>
+<circle cx="242" cy="220" r="5" fill="#5c1f42"/><text x="242" y="262" text-anchor="middle">10</text>
+<circle cx="280" cy="160" r="5" fill="#5c1f42"/><text x="280" y="262" text-anchor="middle">11</text>
+<circle cx="318" cy="190" r="5" fill="#5c1f42"/><text x="318" y="262" text-anchor="middle">12</text>
+<circle cx="356" cy="220" r="5" fill="#5c1f42"/><text x="356" y="262" text-anchor="middle">13</text>
+<circle cx="394" cy="190" r="5" fill="#5c1f42"/><text x="394" y="262" text-anchor="middle">14</text>
+<circle cx="432" cy="130" r="7" fill="#c62828"/><text x="432" y="262" text-anchor="middle">15</text>
+<circle cx="470" cy="100" r="7" fill="#c62828"/><text x="470" y="262" text-anchor="middle">16</text>
+<circle cx="508" cy="70" r="7" fill="#c62828"/><text x="508" y="262" text-anchor="middle">17</text>
+<circle cx="546" cy="100" r="5" fill="#5c1f42"/><text x="546" y="262" text-anchor="middle">18</text>
+<circle cx="584" cy="70" r="5" fill="#5c1f42"/><text x="584" y="262" text-anchor="middle">19</text>
+<circle cx="622" cy="70" r="5" fill="#5c1f42"/><text x="622" y="262" text-anchor="middle">20</text>
+<text x="204" y="210" text-anchor="middle" font-weight="700">6</text>
+<text x="242" y="240" text-anchor="middle" font-weight="700">5</text>
+<text x="280" y="180" text-anchor="middle" font-weight="700">4</text>
+<text x="318" y="210" text-anchor="middle" font-weight="700">3</text>
+<text x="356" y="240" text-anchor="middle" font-weight="700">2</text>
+<text x="394" y="210" text-anchor="middle" font-weight="700">1</text>
+<text x="432" y="117" text-anchor="middle" font-weight="700" fill="#c62828">1</text>
+<text x="470" y="87" text-anchor="middle" font-weight="700" fill="#c62828">2</text>
+<text x="508" y="57" text-anchor="middle" font-weight="700" fill="#c62828">3</text>
+<text x="34" y="262" text-anchor="end">Día</text><text x="34" y="300" text-anchor="end">Pico</text><text x="394" y="301" text-anchor="middle" font-weight="700" font-size="17">✕</text>
+<text x="432" y="300" text-anchor="middle" font-weight="700">1</text>
+<text x="470" y="300" text-anchor="middle" font-weight="700">2</text>
+<text x="508" y="300" text-anchor="middle" font-weight="700">3</text>
+</svg>
+
+<h2>1. Anota cada día</h2>
+<ul>
+<li><strong>Temperatura:</strong> al despertar, antes de levantarte, siempre en el mismo sitio y más o menos a la misma hora. Si has dormido mal, tienes fiebre o la tomas a otra hora, apúntalo al lado.</li>
+<li><strong>Moco y sensación:</strong> por la noche, lo más llamativo de todo el día.</li>
+</ul>
+
+<h2>2. Busca la subida: 3 sobre 6</h2>
+<ol>
+<li>Busca tres temperaturas seguidas más altas que las seis anteriores. En el ejemplo, los días 15, 16 y 17.</li>
+<li>Numera las seis anteriores hacia atrás, del 1 al 6.</li>
+<li>Traza la línea de base sobre la más alta de esas seis. Aquí, 36,4.</li>
+<li>Mira la tercera alta: tiene que quedar al menos dos décimas por encima de la línea. El día 17 hay 36,7, así que la subida está completa.</li>
+</ol>
+
+<h2>3. Si la tercera no llega, o una baja</h2>
+<ul>
+<li><strong>La tercera se queda a una décima.</strong> Se espera a una cuarta, que basta con que pase de la línea.</li>
+<li><strong>La segunda o la tercera toca la línea.</strong> Hace falta una cuarta a dos décimas o más.</li>
+<li><strong>Una cae por debajo de la línea.</strong> Aquí las escuelas no coinciden. En el manual de RENAFER esa temperatura se salta y se espera a otra que quede a dos décimas. En los cursos con patrón básico, esa subida no vale y se busca la siguiente.</li>
+</ul>
+<p>Las excepciones no se juntan: si se dan dos a la vez, hay que seguir esperando.</p>
+
+<h2>4. Marca el día pico</h2>
+<p>Es el último día con moco elástico y transparente, como clara de huevo, o con sensación mojada o lubricada. Solo se sabe después, cuando el moco cambia. Se marca con una X y los tres días siguientes se numeran 1, 2 y 3. En el ejemplo, la X va en el día 14.</p>
+
+<h2>5. Junta las dos marcas</h2>
+<p>La gráfica está completa cuando han pasado los tres días tras el pico y la subida de temperatura también lo está. Cuenta la que llegue más tarde. En el ejemplo, las dos coinciden el día 17.</p>
+
+<h2>Si no quieres dibujarla a mano</h2>
+<p>SintoChart hace estos pasos sola mientras anotas, con las reglas que elijas. Es gratis, no lleva anuncios y tus datos no salen del móvil.</p>
+<p><a class="boton" href="./">Ver SintoChart</a></p>
+
+<h2>Antes de fiarte de tu gráfica</h2>
+<p>Esta página explica cómo se dibuja, no cómo tomar decisiones con ella. No es un consejo médico ni un anticonceptivo. Aprende el método con una monitora y repasa con ella tus primeras gráficas.</p>
+
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://renafer.org/images/comoreconocerlafertilidad_elmetodosintotermico.pdf">Cómo reconocer la fertilidad. El método sintotérmico</a>, Ana Otte y otras, publicado por RENAFER: temperatura, páginas 30 y 31; día pico, 37 y 40; línea de base y excepciones, 47 a 49.</li>
+<li>Lecciones de un curso de método sintotérmico con patrón básico.</li>
+</ul>
+<p><small>SintoChart es independiente. Ninguna escuela ni asociación ha revisado esta página.</small></p>
+
+<footer><a href="./">SintoChart</a> · <a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="mailto:delolmo.pruebas@gmail.com">Contacto</a></footer>
+</body>
+</html>
